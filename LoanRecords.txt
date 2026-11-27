@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <math.h>
+int main() {
+    char names[50][30];
+    float principal[50], rate[50], emi[50];
+    int months[50];
+    int count = 0, choice;
+    do {
+        printf("\n===== LOAN RECORDS REGISTER =====\n");
+        printf("1. Add Loan\n2. View All Loans\n");
+        printf("3. Search Loan by S.No.\n4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        switch(choice) {
+            case 1:
+                if(count >= 50) { printf("Array is full!\n"); break; }
+                printf("Enter borrower name: ");
+                scanf(" %[^\n]", names[count]);
+                printf("Enter principal: "); scanf("%f", &principal[count]);
+                printf("Enter annual rate (%%): "); scanf("%f", &rate[count]);
+                printf("Enter months: "); scanf("%d", &months[count]);
+                float r = rate[count]/1200.0;
+                float p = pow(1+r, months[count]);
+                if(rate[count]==0) emi[count]=principal[count]/months[count];
+                else emi[count]=principal[count]*r*p/(p-1);
+                count++;
+                printf("Loan added! S.No.=%d EMI=%.2f\n", count, emi[count-1]);
+                break;
+            case 2:
+                if(count==0){ printf("No loans added yet!\n"); break; }
+                printf("S.No. Name Principal Rate Months EMI\n");
+                for(int i=0;i<count;i++)
+                    printf("%d %s %.2f %.2f %d %.2f\n", i+1, names[i], principal[i], rate[i], months[i], emi[i]);
+                break;
+            case 3:
+                if(count==0){ printf("No loans added yet!\n"); break; }
+                int s; printf("Enter S.No.: "); scanf("%d", &s);
+                if(s<1 || s>count) printf("S.No. does not exist!\n");
+                else { int i=s-1; printf("Found: %d %s %.2f %.2f %d %.2f\n", s, names[i], principal[i], rate[i], months[i], emi[i]); }
+                break;
+            case 4: printf("Thank you. Exiting...\n"); break;
+            default: printf("Invalid choice! Enter 1 to 4.\n");
+        }
+    } while(choice != 4);
+    return 0;
